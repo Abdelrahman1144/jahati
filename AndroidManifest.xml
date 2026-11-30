@@ -1,0 +1,1563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="6"
+    android:versionName="1.10"
+    package="com.jahati.phone">
+    <uses-sdk android:minSdkVersion="24"
+        android:targetSdkVersion="34">
+    </uses-sdk>
+    <uses-permission android:name="android.permission.INTERNET">
+    </uses-permission>
+    <uses-permission android:name="android.permission.READ_CONTACTS">
+    </uses-permission>
+    <uses-permission android:name="android.permission.WRITE_CONTACTS">
+    </uses-permission>
+    <uses-permission android:name="android.permission.READ_CALL_LOG">
+    </uses-permission>
+    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS">
+    </uses-permission>
+    <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS">
+    </uses-permission>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28">
+    </uses-permission>
+    <uses-permission android:name="android.permission.CALL_PHONE">
+    </uses-permission>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE">
+    </uses-permission>
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS">
+    </uses-permission>
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS">
+    </uses-permission>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS">
+    </uses-permission>
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT">
+    </uses-permission>
+    <uses-permission android:name="android.permission.SEND_SMS">
+    </uses-permission>
+    <uses-permission android:name="android.permission.READ_SMS">
+    </uses-permission>
+    <uses-permission android:name="android.permission.RECEIVE_SMS">
+    </uses-permission>
+    <uses-permission android:name="android.permission.RECEIVE_MMS">
+    </uses-permission>
+    <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH">
+    </uses-permission>
+    <uses-permission android:name="android.permission.VIBRATE">
+    </uses-permission>
+    <!-- Android 11+ hides other apps unless they are declared here: without this,
+         Meet looks "not installed" and every launch falls through to the store. -->
+    <queries>
+        <package android:name="com.google.android.apps.tachyon" />
+        <package android:name="com.google.android.apps.meetings" />
+        <package android:name="com.android.vending" />
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <package android:name="org.telegram.messenger" />
+        <package android:name="org.thunderdog.challegram" />
+        <package android:name="org.thoughtcrime.securesms" />
+        <package android:name="com.viber.voip" />
+        <package android:name="com.skype.raider" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="tel" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+    </queries>
+
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW">
+    </uses-permission>
+    <uses-permission android:name="android.permission.MANAGE_OWN_CALLS">
+    </uses-permission>
+    <application android:theme="@style/AppTheme"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_contacts"
+        android:allowBackup="true"
+        android:supportsRtl="true">
+        <activity android:name=".NumberLookupActivity"
+            android:exported="false"
+            android:label="@string/lookup_title"
+            android:windowSoftInputMode="adjustResize">
+        </activity>
+        <activity android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone"
+            android:name=".DialerActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.jahati.phone.dialer"
+            android:windowSoftInputMode="adjustResize">
+        </activity>
+        <activity android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts"
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.jahati.phone.contacts"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.DIAL">
+                </action>
+                <category android:name="android.intent.category.DEFAULT">
+                </category>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.DIAL">
+                </action>
+                <category android:name="android.intent.category.DEFAULT">
+                </category>
+                <data android:scheme="tel">
+                </data>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW">
+                </action>
+                <category android:name="android.intent.category.DEFAULT">
+                </category>
+                <category android:name="android.intent.category.BROWSABLE">
+                </category>
+                <data android:scheme="tel">
+                </data>
+            </intent-filter>
+        </activity>
+        <receiver android:name=".WidgetProvider"
+            android:exported="true"
+            android:label=" ">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE">
+                </action>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info">
+            </meta-data>
+        </receiver>
+        <activity android:name=".WidgetConfigActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE">
+                </action>
+            </intent-filter>
+        </activity>
+        <receiver android:name=".WidgetPhotoProvider"
+            android:exported="true"
+            android:label=" ">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE">
+                </action>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/widget_photo_info">
+            </meta-data>
+        </receiver>
+        <activity android:name=".WidgetPhotoConfigActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE">
+                </action>
+            </intent-filter>
+        </activity>
+        <activity android:name=".WidgetActionActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:noHistory="true">
+        </activity>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s1_1"
+            android:name=".PhoneIcon1"
+            android:enabled="true"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s1_2"
+            android:name=".PhoneIcon2"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s1_3"
+            android:name=".PhoneIcon3"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s1_4"
+            android:name=".PhoneIcon4"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s1_5"
+            android:name=".PhoneIcon5"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s1_6"
+            android:name=".PhoneIcon6"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s2_1"
+            android:name=".PhoneIcon7"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s2_2"
+            android:name=".PhoneIcon8"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s2_3"
+            android:name=".PhoneIcon9"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s2_4"
+            android:name=".PhoneIcon10"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s2_5"
+            android:name=".PhoneIcon11"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s2_6"
+            android:name=".PhoneIcon12"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s3_1"
+            android:name=".PhoneIcon13"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s3_2"
+            android:name=".PhoneIcon14"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s3_3"
+            android:name=".PhoneIcon15"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s3_4"
+            android:name=".PhoneIcon16"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s3_5"
+            android:name=".PhoneIcon17"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s3_6"
+            android:name=".PhoneIcon18"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s4_1"
+            android:name=".PhoneIcon19"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s4_2"
+            android:name=".PhoneIcon20"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s4_3"
+            android:name=".PhoneIcon21"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s4_4"
+            android:name=".PhoneIcon22"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s4_5"
+            android:name=".PhoneIcon23"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s4_6"
+            android:name=".PhoneIcon24"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s5_1"
+            android:name=".PhoneIcon25"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s5_2"
+            android:name=".PhoneIcon26"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s5_3"
+            android:name=".PhoneIcon27"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s5_4"
+            android:name=".PhoneIcon28"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s5_5"
+            android:name=".PhoneIcon29"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s5_6"
+            android:name=".PhoneIcon30"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s6_1"
+            android:name=".PhoneIcon31"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s6_2"
+            android:name=".PhoneIcon32"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s6_3"
+            android:name=".PhoneIcon33"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s6_4"
+            android:name=".PhoneIcon34"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s6_5"
+            android:name=".PhoneIcon35"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s6_6"
+            android:name=".PhoneIcon36"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s7_1"
+            android:name=".PhoneIcon37"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s7_2"
+            android:name=".PhoneIcon38"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s7_3"
+            android:name=".PhoneIcon39"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s7_4"
+            android:name=".PhoneIcon40"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s7_5"
+            android:name=".PhoneIcon41"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s7_6"
+            android:name=".PhoneIcon42"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s8_1"
+            android:name=".PhoneIcon43"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s8_2"
+            android:name=".PhoneIcon44"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s8_3"
+            android:name=".PhoneIcon45"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s8_4"
+            android:name=".PhoneIcon46"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s8_5"
+            android:name=".PhoneIcon47"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/phone_app"
+            android:icon="@mipmap/ic_phone_s8_6"
+            android:name=".PhoneIcon48"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".DialerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s1_1"
+            android:name=".ContactsIcon1"
+            android:enabled="true"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s1_2"
+            android:name=".ContactsIcon2"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s1_3"
+            android:name=".ContactsIcon3"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s1_4"
+            android:name=".ContactsIcon4"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s1_5"
+            android:name=".ContactsIcon5"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s1_6"
+            android:name=".ContactsIcon6"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s2_1"
+            android:name=".ContactsIcon7"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s2_2"
+            android:name=".ContactsIcon8"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s2_3"
+            android:name=".ContactsIcon9"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s2_4"
+            android:name=".ContactsIcon10"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s2_5"
+            android:name=".ContactsIcon11"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s2_6"
+            android:name=".ContactsIcon12"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s3_1"
+            android:name=".ContactsIcon13"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s3_2"
+            android:name=".ContactsIcon14"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s3_3"
+            android:name=".ContactsIcon15"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s3_4"
+            android:name=".ContactsIcon16"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s3_5"
+            android:name=".ContactsIcon17"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s3_6"
+            android:name=".ContactsIcon18"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s4_1"
+            android:name=".ContactsIcon19"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s4_2"
+            android:name=".ContactsIcon20"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s4_3"
+            android:name=".ContactsIcon21"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s4_4"
+            android:name=".ContactsIcon22"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s4_5"
+            android:name=".ContactsIcon23"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s4_6"
+            android:name=".ContactsIcon24"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s5_1"
+            android:name=".ContactsIcon25"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s5_2"
+            android:name=".ContactsIcon26"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s5_3"
+            android:name=".ContactsIcon27"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s5_4"
+            android:name=".ContactsIcon28"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s5_5"
+            android:name=".ContactsIcon29"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s5_6"
+            android:name=".ContactsIcon30"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s6_1"
+            android:name=".ContactsIcon31"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s6_2"
+            android:name=".ContactsIcon32"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s6_3"
+            android:name=".ContactsIcon33"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s6_4"
+            android:name=".ContactsIcon34"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s6_5"
+            android:name=".ContactsIcon35"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s6_6"
+            android:name=".ContactsIcon36"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s7_1"
+            android:name=".ContactsIcon37"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s7_2"
+            android:name=".ContactsIcon38"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s7_3"
+            android:name=".ContactsIcon39"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s7_4"
+            android:name=".ContactsIcon40"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s7_5"
+            android:name=".ContactsIcon41"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s7_6"
+            android:name=".ContactsIcon42"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s8_1"
+            android:name=".ContactsIcon43"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s8_2"
+            android:name=".ContactsIcon44"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s8_3"
+            android:name=".ContactsIcon45"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s8_4"
+            android:name=".ContactsIcon46"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s8_5"
+            android:name=".ContactsIcon47"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:label="@string/contacts_app"
+            android:icon="@mipmap/ic_contacts_s8_6"
+            android:name=".ContactsIcon48"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN">
+                </action>
+                <category android:name="android.intent.category.LAUNCHER">
+                </category>
+            </intent-filter>
+        </activity-alias>
+        <activity android:label="أيقونة التطبيق"
+            android:name=".IconPickerActivity"
+            android:exported="false">
+        </activity>
+        <activity android:theme="@style/CallTheme"
+            android:name=".PhotoViewActivity"
+            android:exported="false">
+        </activity>
+        <activity android:label="المكالمات"
+            android:name=".CallsActivity"
+            android:exported="false">
+        </activity>
+<activity
+            android:name=".MessagesActivity"
+            android:exported="true"
+            android:label="الرسائل"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SENDTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="sms" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SENDTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="smsto" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SENDTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="mms" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SENDTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ConversationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:label="الأسماء المكررة"
+            android:name=".DuplicatesActivity"
+            android:exported="false">
+        </activity>
+        <activity android:label="تعديل الجهة"
+            android:name=".EditContactActivity"
+            android:exported="false">
+        </activity>
+        <activity android:name=".ContactDetailActivity"
+            android:exported="false">
+        </activity>
+        <activity android:theme="@style/CallTheme"
+            android:name=".IncomingCallActivity"
+            android:exported="false"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true">
+        </activity>
+        <activity android:theme="@style/CallTheme"
+            android:name=".InCallActivity"
+            android:exported="false"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true">
+        </activity>
+        <activity android:theme="@style/SheetTheme"
+            android:name=".QuickReplyActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance">
+        </activity>
+        <activity android:label="@string/setup_title"
+            android:name=".SetupActivity"
+            android:exported="false">
+        </activity>
+        <service android:name=".CallService"
+            android:permission="android.permission.BIND_INCALL_SERVICE"
+            android:exported="true">
+            <meta-data android:name="android.telecom.IN_CALL_SERVICE_UI"
+                android:value="true">
+            </meta-data>
+            <intent-filter>
+                <action android:name="android.telecom.InCallService">
+                </action>
+            </intent-filter>
+        </service>
+        <receiver android:name=".CallActionReceiver"
+            android:exported="false">
+        </receiver>
+    
+        <receiver
+            android:name=".SmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_DELIVER" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".MmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_WAP_PUSH">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.WAP_PUSH_DELIVER" />
+                <data android:mimeType="application/vnd.wap.mms-message" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".HeadlessSmsSendService"
+            android:exported="true"
+            android:permission="android.permission.SEND_RESPOND_VIA_MESSAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.RESPOND_VIA_MESSAGE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+        </service>
+
+</application>
+</manifest>
