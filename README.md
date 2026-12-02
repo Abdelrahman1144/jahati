@@ -21,7 +21,9 @@ A contacts and dialer app for Android with an Arabic right-to-left interface (En
 | 🕘 | Call log (Recents) | سجل مكالمات |
 | 🧩 | Home-screen widget for favorite contacts | ويدجت للشاشة الرئيسية لجهات الاتصال المفضلة |
 | 📞 | Call screen and incoming calls with quick replies | شاشة مكالمة ومكالمات واردة مع ردود سريعة |
-| 🌐 | No internet and no external libraries | بدون إنترنت وبدون مكتبات خارجية |
+| 🌐 | No external libraries. Internet is used only for number lookup (Bing) | بدون مكتبات خارجية. الإنترنت يُستخدم فقط للبحث عن الرقم (Bing) |
+
+**Privacy note / ملاحظة خصوصية:** Jahati works offline, except for one feature. When you tap "Search the number", the number is sent to Bing (Microsoft) in a web search. Nothing else leaves the phone. / جهاتي يعمل دون إنترنت، ما عدا ميزة واحدة. عند الضغط على «ابحث عن الرقم»، يُرسَل الرقم إلى بحث Bing (مايكروسوفت) على النت. ولا يخرج أي شيء آخر من الهاتف.
 
 ## 📊 Overview / نظرة عامة
 
