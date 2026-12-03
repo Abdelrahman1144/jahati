@@ -59,6 +59,14 @@ Contact details in these screenshots are blurred for privacy. / بيانات ج�
 
 Every build is published on the [Releases page](https://github.com/Abdelrahman1144/jahati/releases) with notes in Arabic and English. / كل نسخة منشورة في [صفحة الإصدارات](https://github.com/Abdelrahman1144/jahati/releases) مع شرح بالعربية والإنجليزية.
 
+**Version numbering / ترقيم النسخ**
+
+- `v1.0` to `v1.9` are the numbered releases (versionCode 1 to 16). / من `v1.0` إلى `v1.9` هي النسخ المرقّمة (versionCode من 1 إلى 16).
+- Releases named with a letter and a number (`A1`, `B0`, `C2`, `D3`, `X1`, `Y0`, `Z1`...) are intermediate test builds from a bisecting series, kept for history. Their notes say what changed between each pair. / النسخ ذات الحرف والرقم (`A1` و`B0` و`C2` و`D3` و`X1` و`Y0` و`Z1`...) نسخ تجريبية وسيطة من سلسلة عزل الأخطاء، محفوظة للتاريخ، وفي شرح كل واحدة ما تغيّر عن التي قبلها.
+- `vA140` is the current line: the tag is the build label, and the version shown in the app is `9.70` (versionCode 157). So the app version and the tag name differ on purpose. / `vA140` هو الخط الحالي: اسم الوسم هو رقم البناء، والنسخة اللي تظهر في التطبيق هي `9.70` (versionCode 157). فاختلاف اسم الوسم عن نسخة التطبيق مقصود.
+- Going forward, each release title shows both, for example "Jahati A140 (9.70)", and the notes start with the previous build. / من الآن، عنوان كل إصدار يعرض الاثنين معاً، مثل "Jahati A140 (9.70)"، والشرح يبدأ بذكر النسخة السابقة.
+
+
 ## 🧩 Source / المصدر
 
 - `src/`: Java code. / أكواد Java.
@@ -70,3 +78,4 @@ The signing key is not published. Anyone who builds the app signs it with their 
 Font: Noto Kufi Arabic (SIL OFL). / الخط: Noto Kufi Arabic (SIL OFL).
 
 👨‍💻 Developer / المطوّر: عبدالرحمن
+
