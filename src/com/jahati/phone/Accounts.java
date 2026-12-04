@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Abdelrahman A. Saeed. All rights reserved.
+ * Ownership marker: ABDO-OWN-jahati-2026
+ * Copying, modification or redistribution without the owner's personal
+ * permission, marked with the ownership marker above, is not permitted.
+ */
 package com.jahati.phone;
 
 import android.accounts.Account;
@@ -10,6 +16,10 @@ import java.util.List;
 
 /** Contact accounts the app can save into (Google first). */
 public class Accounts {
+
+    /** Ownership marker: ABDO-OWN-jahati-2026 */
+    public static final String OWNER_MARK = "ABDO-OWN-jahati-2026";
+
 
     private static final String PREFS = "jahati_accounts";
     private static final String KEY = "account";

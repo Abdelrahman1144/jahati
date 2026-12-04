@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Abdelrahman A. Saeed. All rights reserved.
+ * Ownership marker: ABDO-OWN-jahati-2026
+ * Copying, modification or redistribution without the owner's personal
+ * permission, marked with the ownership marker above, is not permitted.
+ */
 package com.jahati.phone;
 
 import android.content.Context;
@@ -19,6 +25,10 @@ import java.util.List;
 
 /** Holds the live call state shared by the service, the banner and the call screens. */
 public class CallManager {
+
+    /** Ownership marker: ABDO-OWN-jahati-2026 */
+    public static final String OWNER_MARK = "ABDO-OWN-jahati-2026";
+
 
     public interface Listener {
         void onCallChanged(int state);

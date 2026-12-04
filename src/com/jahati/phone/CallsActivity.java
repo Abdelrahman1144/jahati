@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Abdelrahman A. Saeed. All rights reserved.
+ * Ownership marker: ABDO-OWN-jahati-2026
+ * Copying, modification or redistribution without the owner's personal
+ * permission, marked with the ownership marker above, is not permitted.
+ */
 package com.jahati.phone;
 
 import android.Manifest;
@@ -35,6 +41,10 @@ import java.util.Map;
 
 /** Call history: search, filters, most-called strip, day groups. */
 public class CallsActivity extends Activity {
+
+    /** Ownership marker: ABDO-OWN-jahati-2026 */
+    public static final String OWNER_MARK = "ABDO-OWN-jahati-2026";
+
 
     @Override
     protected void attachBaseContext(android.content.Context base) {
