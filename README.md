@@ -10,10 +10,10 @@
 
 ![release](https://img.shields.io/github/v/release/Abdelrahman1144/jahati?style=for-the-badge&labelColor=4C1D95&color=7C3AED)
 ![downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Abdelrahman1144/jahati/main/docs/downloads.json&style=for-the-badge&labelColor=4C1D95&color=7C3AED)
-![platform Android](https://img.shields.io/badge/platform-Android?style=for-the-badge&labelColor=4C1D95&color=7C3AED&logo=android&logoColor=white)
-![min Android 7.0+](https://img.shields.io/badge/min%20Android-7.0%2B?style=for-the-badge&labelColor=4C1D95&color=6D28D9)
-![no external libraries](https://img.shields.io/badge/no%20external%20libraries?style=for-the-badge&labelColor=4C1D95&color=8B5CF6)
-![license All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved?style=for-the-badge&labelColor=4C1D95&color=6D28D9)
+![platform Android](https://img.shields.io/badge/platform-Android-7C3AED?style=for-the-badge&labelColor=4C1D95&color=7C3AED&logo=android&logoColor=white)
+![min Android 7.0+](https://img.shields.io/badge/min%20Android-7.0%2B-6D28D9?style=for-the-badge&labelColor=4C1D95&color=6D28D9)
+![no external libraries](https://img.shields.io/badge/no%20external%20libraries-8B5CF6?style=for-the-badge&labelColor=4C1D95&color=8B5CF6)
+![license All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-6D28D9?style=for-the-badge&labelColor=4C1D95&color=6D28D9)
 
 [🎯 إيه هو البرنامج؟](#s1) · [✨ أهم المزايا](#s2) · [📥 التركيب من ملف APK](#s3) · [🔄 التحديث](#s4) · [🕘 سجل الإصدارات](#s5) · [📸 لقطات الشاشة](#s6) · [📥 التحميل](#s7) · [✨ المزايا الكاملة بالعربية](#s8)
 
